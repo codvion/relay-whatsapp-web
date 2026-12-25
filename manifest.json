@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Relay — Message Sender for WhatsApp Web",
+  "version": "2.0.1",
+  "description": "Compose, review and send messages to one selected WhatsApp Web chat. Choose a single send, a fixed count or a continuous loop.",
+  "icons": {
+    "16": "icons/relay16.png",
+    "32": "icons/relay32.png",
+    "48": "icons/relay48.png",
+    "128": "icons/relay128.png"
+  },
+  "action": {
+    "default_title": "Relay — Message Sender for WhatsApp Web",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/relay16.png",
+      "32": "icons/relay32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "109",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'"
+  }
+}
